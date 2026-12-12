@@ -34,7 +34,7 @@ All seven DAX measures and all four Shipment Performance chart breakdowns were r
 | Shipments | 7,905 |
 | Boxes | 3,784,002 |
 
-Run [the read-only validation script](sql/shipment-performance-validation.sql) against a SQL Server database with the corresponding source tables. The headline totals reflect all order statuses as modelled, including cancelled records; they are not recognised-revenue figures. The SQL script is read-only and expects one row per dimension key. To recreate the SQL source, import the CSVs into matching tables. The CSVs retain source ID prefixes; normalise `PID` and `GID` consistently on both sides (the Power BI model uses whole numbers), keep `SPID` as text, and use a unique numeric `ShipmentID`. Import dates as `date`, `Amount` as `decimal(19,4)`, `Boxes` as an integer and `Cost_per_box` as SQL Server `real` to reproduce the cost precision used in the verification.
+Run [the read-only validation script](sql/shipment-performance-validation.sql) against a SQL Server database with the corresponding source tables (located on data folder in files). The headline totals reflect all order statuses as modelled, including cancelled records; they are not recognised-revenue figures. The SQL script is read-only and expects one row per dimension key. To recreate the SQL source, import the CSVs into matching tables. The CSVs retain source ID prefixes; normalise `PID` and `GID` consistently on both sides (the Power BI model uses whole numbers), keep `SPID` as text, and use a unique numeric `ShipmentID`. Import dates as `date`, `Amount` as `decimal(19,4)`, `Boxes` as an integer and `Cost_per_box` as SQL Server `real` to reproduce the cost precision used in the verification.
 
 ## Data
 
