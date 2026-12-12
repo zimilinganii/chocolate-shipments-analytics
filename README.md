@@ -2,8 +2,6 @@
 
 A Power BI portfolio project that analyses chocolate shipments using a SQL Server star schema. The report shows where revenue comes from, which teams contribute the most profit, and how shipments are distributed across order statuses.
 
-![Shipment Performance dashboard showing three KPIs and four charts](dashboard/shipment-performance.png)
-
 ## Data model
 
 The shipment fact table has one row per shipment. Product, location, sales-team and calendar dimensions support analysis by category, region, team and date. The model joins shipments to products by PID, locations by GID, people by SPID and the calendar by shipment date.
