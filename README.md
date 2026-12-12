@@ -4,9 +4,18 @@ A Power BI portfolio project that analyses chocolate shipments using a SQL Serve
 
 ## Data model
 
-The shipment fact table has one row per shipment. Product, location, sales-team and calendar dimensions support analysis by category, region, team and date. The model joins shipments to products by PID, locations by GID, people by SPID and the calendar by shipment date.
+The star schema has one row per shipment in `dbo.fact_shipments` and four dimensions:
+
+| Dimension | Join key | Analysis |
+| --- | --- | --- |
+| `dbo.dim_calendar` | `cal_date` → `Shipdate` | Shipment date |
+| `dbo.dim_locations` | `GID` | Market and region |
+| `dbo.dim_people` | `SPID` | Sales team |
+| `dbo.dim_products` | `PID` | Product and category |
 
 ## Dashboard
+
+[Download the Power BI Desktop report (.pbix)](dashboard/Chocolate%20Shipments%20Analytics.pbix). The report opens with imported data. To refresh on another computer, point **Transform data → Data source settings** at a SQL Server instance with the five tables above.
 
 - **Sales Overview:** revenue and profitability KPIs, revenue over time, and revenue by market.
 - **Shipment Performance:** profit, margin and average revenue per shipment, plus breakdowns by product category, region, order status and team. Selecting a chart category updates the KPI cards.
@@ -25,7 +34,14 @@ All seven DAX measures and all four Shipment Performance chart breakdowns were r
 | Shipments | 7,905 |
 | Boxes | 3,784,002 |
 
-Run [the read-only validation script](sql/shipment-performance-validation.sql) against a SQL Server database with the corresponding source tables. The headline totals reflect all order statuses as modelled, including cancelled records; they are not recognised-revenue figures. Raw files and the local Power BI model are not included in this public preview.
+Run [the read-only validation script](sql/shipment-performance-validation.sql) against a SQL Server database with the corresponding source tables. The headline totals reflect all order statuses as modelled, including cancelled records; they are not recognised-revenue figures. The SQL script is read-only and expects one row per dimension key. To recreate the SQL source, import the CSVs into matching tables. The CSVs retain source ID prefixes; normalise `PID` and `GID` consistently on both sides (the Power BI model uses whole numbers), keep `SPID` as text, and use a unique numeric `ShipmentID`. Import dates as `date`, `Amount` as `decimal(19,4)`, `Boxes` as an integer and `Cost_per_box` as SQL Server `real` to reproduce the cost precision used in the verification.
+
+## Data
+
+- [Dimensions](data/Dimension): calendar, locations, people and products.
+- [Fact](data/Fact): 7,905 shipment rows.
+
+The practice data is adapted from [Chandoo’s data analyst course](https://chandoo.org/wp/free-data-analyst-course/). The public report and people CSV use rep IDs instead of names and omit photo links.
 
 ## Stack
 Power BI Desktop · DAX · SQL Server · T-SQL
